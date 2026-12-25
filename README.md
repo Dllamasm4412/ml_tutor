@@ -6,7 +6,7 @@ In each notebook: run the setup cell, write your prediction, write your own code
 
 Colab does not save your edits back here on its own. Use **File > Save a copy in Drive** before you start a lesson.
 
-This repository is private. The first time, open [Colab's GitHub browser](https://colab.research.google.com/github), tick **Include private repos** and authorize GitHub. After that the links below work.
+The links below open straight in Colab.
 
 | # | Lesson | Track | Minutes | Open |
 |--:|---|---|--:|---|
