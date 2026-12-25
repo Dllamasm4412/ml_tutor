@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TorchLab lesson start page</title>
+<style>
+body { font-family: system-ui, sans-serif; max-width: 52rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; color: #1d1d1f; }
+h1 { font-size: 1.6rem; }
+ol { padding-left: 1.4rem; }
+li.lesson { margin: 0 0 1.2rem; }
+.meta { color: #555; font-size: 0.92rem; }
+.note { background: #f5f5f7; padding: 0.8rem 1rem; border-radius: 6px; font-size: 0.92rem; }
+</style>
+</head>
+<body>
+<h1>TorchLab: work through the 24 notebooks in order</h1>
+<p>Start with lesson 1 and go down the list. Each entry names the earlier lessons it needs, so check those are done first.
+In each notebook, run the setup cell, then the worked examples, then write your own code under the exercise heading.
+The notebooks have no saved outputs, so run each cell yourself. Grading, tutor feedback and progress tracking
+are only in the full TorchLab app.</p>
+<ol>
+<li class="lesson" id="lesson-tensor-ops" data-id="tensor-ops" data-prereqs="" data-file="torchlab-tensor-ops.ipynb">
+  <a href="torchlab-tensor-ops.ipynb"><strong>Batch matrix multiplication and broadcasting</strong></a>
+  <span class="meta">Core · 45 min · torchlab-tensor-ops.ipynb</span><br>
+  Objective: Predict the output shape of a batched projection and explain which axis the matrix product contracts.<br>
+  <span class="meta">Needs first: nothing (start here)</span>
+</li>
+<li class="lesson" id="lesson-autograd" data-id="autograd" data-prereqs="tensor-ops" data-file="torchlab-autograd.ipynb">
+  <a href="torchlab-autograd.ipynb"><strong>Autograd and backpropagation</strong></a>
+  <span class="meta">Core · 45 min · torchlab-autograd.ipynb</span><br>
+  Objective: Compute a first-order vector–Jacobian product for a batched projection and verify a component using finite differences.<br>
+  <span class="meta">Needs first: <a href="#lesson-tensor-ops">Batch matrix multiplication and broadcasting</a></span>
+</li>
+<li class="lesson" id="lesson-scratch-network" data-id="scratch-network" data-prereqs="autograd" data-file="torchlab-scratch-network.ipynb">
+  <a href="torchlab-scratch-network.ipynb"><strong>Neural network from scratch</strong></a>
+  <span class="meta">Core · 55 min · torchlab-scratch-network.ipynb</span><br>
+  Objective: Compute a two-layer classifier’s stable mean cross-entropy and all four parameter gradients by hand in PyTorch, then verify them against autograd.<br>
+  <span class="meta">Needs first: <a href="#lesson-autograd">Autograd and backpropagation</a></span>
+</li>
+<li class="lesson" id="lesson-leakage-metrics" data-id="leakage-metrics" data-prereqs="" data-file="torchlab-leakage-metrics.ipynb">
+  <a href="torchlab-leakage-metrics.ipynb"><strong>Leakage-aware evaluation</strong></a>
+  <span class="meta">Supplementary · 35 min · torchlab-leakage-metrics.ipynb</span><br>
+  Objective: Build a subject-separated split, compute macro recall over supported validation classes, and explain what the resulting estimate can support.<br>
+  <span class="meta">Needs first: nothing (start here)</span>
+</li>
+<li class="lesson" id="lesson-training-pipeline" data-id="training-pipeline" data-prereqs="scratch-network,leakage-metrics" data-file="torchlab-training-pipeline.ipynb">
+  <a href="torchlab-training-pipeline.ipynb"><strong>Reproducible training pipelines</strong></a>
+  <span class="meta">Core · 50 min · torchlab-training-pipeline.ipynb</span><br>
+  Objective: Train and evaluate a subject-separated classifier and reproduce an uninterrupted CPU run from an epoch-boundary checkpoint.<br>
+  <span class="meta">Needs first: <a href="#lesson-scratch-network">Neural network from scratch</a>, <a href="#lesson-leakage-metrics">Leakage-aware evaluation</a></span>
+</li>
+<li class="lesson" id="lesson-cnn" data-id="cnn" data-prereqs="training-pipeline" data-file="torchlab-cnn.ipynb">
+  <a href="torchlab-cnn.ipynb"><strong>Convolutional neural networks</strong></a>
+  <span class="meta">Core · 45 min · torchlab-cnn.ipynb</span><br>
+  Objective: Build a two-layer 1D morphology classifier and audit its output lengths, channel mixing, and receptive field.<br>
+  <span class="meta">Needs first: <a href="#lesson-training-pipeline">Reproducible training pipelines</a></span>
+</li>
+<li class="lesson" id="lesson-recurrent" data-id="recurrent" data-prereqs="training-pipeline" data-file="torchlab-recurrent.ipynb">
+  <a href="torchlab-recurrent.ipynb"><strong>RNN, LSTM, and GRU</strong></a>
+  <span class="meta">Core · 40 min · torchlab-recurrent.ipynb</span><br>
+  Objective: Implement a batched recurrent update that preserves the last valid state and emits zeros for padded steps.<br>
+  <span class="meta">Needs first: <a href="#lesson-training-pipeline">Reproducible training pipelines</a></span>
+</li>
+<li class="lesson" id="lesson-autoencoder" data-id="autoencoder" data-prereqs="training-pipeline" data-file="torchlab-autoencoder.ipynb">
+  <a href="torchlab-autoencoder.ipynb"><strong>Denoising autoencoders</strong></a>
+  <span class="meta">Core · 45 min · torchlab-autoencoder.ipynb</span><br>
+  Objective: Implement a differentiable bottleneck reconstruction and compute mean squared error over observed targets. Compare held-out reconstruction error with a noisy-input baseline.<br>
+  <span class="meta">Needs first: <a href="#lesson-training-pipeline">Reproducible training pipelines</a></span>
+</li>
+<li class="lesson" id="lesson-time-frequency" data-id="time-frequency" data-prereqs="tensor-ops,cnn" data-file="torchlab-time-frequency.ipynb">
+  <a href="torchlab-time-frequency.ipynb"><strong>Time-frequency representations and encoders</strong></a>
+  <span class="meta">Core · 45 min · torchlab-time-frequency.ipynb</span><br>
+  Objective: Build a batched STFT frontend, recover timed spectral content from synthetic signals, and audit the units and shapes passed to an encoder.<br>
+  <span class="meta">Needs first: <a href="#lesson-tensor-ops">Batch matrix multiplication and broadcasting</a>, <a href="#lesson-cnn">Convolutional neural networks</a></span>
+</li>
+<li class="lesson" id="lesson-classical-baselines" data-id="classical-baselines" data-prereqs="tensor-ops,leakage-metrics" data-file="torchlab-classical-baselines.ipynb">
+  <a href="torchlab-classical-baselines.ipynb"><strong>Classical baselines for held-out subjects</strong></a>
+  <span class="meta">Supplementary · 40 min · torchlab-classical-baselines.ipynb</span><br>
+  Objective: Fit a nearest-centroid baseline on training subjects and score the held-out windows using training-only feature scales.<br>
+  <span class="meta">Needs first: <a href="#lesson-tensor-ops">Batch matrix multiplication and broadcasting</a>, <a href="#lesson-leakage-metrics">Leakage-aware evaluation</a></span>
+</li>
+<li class="lesson" id="lesson-self-attention" data-id="self-attention" data-prereqs="tensor-ops,training-pipeline" data-file="torchlab-self-attention.ipynb">
+  <a href="torchlab-self-attention.ipynb"><strong>Scaled dot-product attention from scratch</strong></a>
+  <span class="meta">Core · 50 min · torchlab-self-attention.ipynb</span><br>
+  Objective: Implement stable scaled dot-product attention and verify context values, mask behavior, and gradients against PyTorch.<br>
+  <span class="meta">Needs first: <a href="#lesson-tensor-ops">Batch matrix multiplication and broadcasting</a>, <a href="#lesson-training-pipeline">Reproducible training pipelines</a></span>
+</li>
+<li class="lesson" id="lesson-multi-head" data-id="multi-head" data-prereqs="self-attention" data-file="torchlab-multi-head.ipynb">
+  <a href="torchlab-multi-head.ipynb"><strong>Multi-head attention</strong></a>
+  <span class="meta">Core · 35 min · torchlab-multi-head.ipynb</span><br>
+  Objective: Split projected features into attention heads, verify feature order, and merge head outputs while preserving gradient flow.<br>
+  <span class="meta">Needs first: <a href="#lesson-self-attention">Scaled dot-product attention from scratch</a></span>
+</li>
+<li class="lesson" id="lesson-encoder" data-id="encoder" data-prereqs="multi-head" data-file="torchlab-encoder.ipynb">
+  <a href="torchlab-encoder.ipynb"><strong>Transformer encoder</strong></a>
+  <span class="meta">Core · 50 min · torchlab-encoder.ipynb</span><br>
+  Objective: Implement a pre-normalized Transformer encoder block and verify its residuals, bidirectional attention, and padding behavior.<br>
+  <span class="meta">Needs first: <a href="#lesson-multi-head">Multi-head attention</a></span>
+</li>
+<li class="lesson" id="lesson-decoder" data-id="decoder" data-prereqs="multi-head,training-pipeline" data-file="torchlab-decoder.ipynb">
+  <a href="torchlab-decoder.ipynb"><strong>GPT-style Transformer decoder</strong></a>
+  <span class="meta">Core · 50 min · torchlab-decoder.ipynb</span><br>
+  Objective: Build a causal attention decoder head, verify prefix invariance, and align its logits with shifted next-token targets.<br>
+  <span class="meta">Needs first: <a href="#lesson-multi-head">Multi-head attention</a>, <a href="#lesson-training-pipeline">Reproducible training pipelines</a></span>
+</li>
+<li class="lesson" id="lesson-time-series-transformer" data-id="time-series-transformer" data-prereqs="encoder,time-frequency" data-file="torchlab-time-series-transformer.ipynb">
+  <a href="torchlab-time-series-transformer.ipynb"><strong>Time-series Transformer</strong></a>
+  <span class="meta">Core · 40 min · torchlab-time-series-transformer.ipynb</span><br>
+  Objective: Build multichannel patch tokens with stable sample order and validity, and explain what the mask can establish about attention and leakage.<br>
+  <span class="meta">Needs first: <a href="#lesson-encoder">Transformer encoder</a>, <a href="#lesson-time-frequency">Time-frequency representations and encoders</a></span>
+</li>
+<li class="lesson" id="lesson-masked-ae" data-id="masked-ae" data-prereqs="encoder,autoencoder" data-file="torchlab-masked-ae.ipynb">
+  <a href="torchlab-masked-ae.ipynb"><strong>Masked patch reconstruction</strong></a>
+  <span class="meta">Core · 45 min · torchlab-masked-ae.ipynb</span><br>
+  Objective: Build a masked reconstruction objective that isolates hidden targets from the encoder and normalizes over hidden valid elements.<br>
+  <span class="meta">Needs first: <a href="#lesson-encoder">Transformer encoder</a>, <a href="#lesson-autoencoder">Denoising autoencoders</a></span>
+</li>
+<li class="lesson" id="lesson-contrastive" data-id="contrastive" data-prereqs="training-pipeline,leakage-metrics" data-file="torchlab-contrastive.ipynb">
+  <a href="torchlab-contrastive.ipynb"><strong>Contrastive learning</strong></a>
+  <span class="meta">Core · 40 min · torchlab-contrastive.ipynb</span><br>
+  Objective: Implement symmetric InfoNCE over aligned views and diagnose how temperature, pairing, and false negatives affect the objective.<br>
+  <span class="meta">Needs first: <a href="#lesson-training-pipeline">Reproducible training pipelines</a>, <a href="#lesson-leakage-metrics">Leakage-aware evaluation</a></span>
+</li>
+<li class="lesson" id="lesson-multimodal" data-id="multimodal" data-prereqs="multi-head,contrastive" data-file="torchlab-multimodal.ipynb">
+  <a href="torchlab-multimodal.ipynb"><strong>Multimodal fusion and cross-attention</strong></a>
+  <span class="meta">Core · 50 min · torchlab-multimodal.ipynb</span><br>
+  Objective: Implement masked cross-attention between modalities, then audit timestamp alignment, padding, and behavior when a modality is absent.<br>
+  <span class="meta">Needs first: <a href="#lesson-multi-head">Multi-head attention</a>, <a href="#lesson-contrastive">Contrastive learning</a></span>
+</li>
+<li class="lesson" id="lesson-adaptation" data-id="adaptation" data-prereqs="encoder,training-pipeline" data-file="torchlab-adaptation.ipynb">
+  <a href="torchlab-adaptation.ipynb"><strong>Transfer, fine-tuning, and LoRA</strong></a>
+  <span class="meta">Core · 45 min · torchlab-adaptation.ipynb</span><br>
+  Objective: Implement a frozen projection with a trainable low-rank update, audit its gradients, and compare trainable parameter counts.<br>
+  <span class="meta">Needs first: <a href="#lesson-encoder">Transformer encoder</a>, <a href="#lesson-training-pipeline">Reproducible training pipelines</a></span>
+</li>
+<li class="lesson" id="lesson-software-practice" data-id="software-practice" data-prereqs="" data-file="torchlab-software-practice.ipynb">
+  <a href="torchlab-software-practice.ipynb"><strong>Reproducible software practice</strong></a>
+  <span class="meta">Supplementary · 35 min · torchlab-software-practice.ipynb</span><br>
+  Objective: Build and validate a canonical run manifest with explicit split membership, then explain clean module boundaries and Git/CI fixtures.<br>
+  <span class="meta">Needs first: nothing (start here)</span>
+</li>
+<li class="lesson" id="lesson-system-design" data-id="system-design" data-prereqs="leakage-metrics" data-file="torchlab-system-design.ipynb">
+  <a href="torchlab-system-design.ipynb"><strong>Observable ML services and canary rollout</strong></a>
+  <span class="meta">Supplementary · 35 min · torchlab-system-design.ipynb</span><br>
+  Objective: Implement a support-aware canary health gate and distinguish serving health from model quality.<br>
+  <span class="meta">Needs first: <a href="#lesson-leakage-metrics">Leakage-aware evaluation</a></span>
+</li>
+<li class="lesson" id="lesson-evaluation" data-id="evaluation" data-prereqs="training-pipeline,leakage-metrics" data-file="torchlab-evaluation.ipynb">
+  <a href="torchlab-evaluation.ipynb"><strong>Error analysis and calibration</strong></a>
+  <span class="meta">Core · 40 min · torchlab-evaluation.ipynb</span><br>
+  Objective: Compute sample and subject-weighted accuracy and confidence-bin ECE, then audit supported error slices and data provenance.<br>
+  <span class="meta">Needs first: <a href="#lesson-training-pipeline">Reproducible training pipelines</a>, <a href="#lesson-leakage-metrics">Leakage-aware evaluation</a></span>
+</li>
+<li class="lesson" id="lesson-optimization" data-id="optimization" data-prereqs="training-pipeline,evaluation" data-file="torchlab-optimization.ipynb">
+  <a href="torchlab-optimization.ipynb"><strong>Bounded batch inference</strong></a>
+  <span class="meta">Core · 40 min · torchlab-optimization.ipynb</span><br>
+  Objective: Implement graph-free bounded row inference and explain a measured throughput and temporary-memory tradeoff.<br>
+  <span class="meta">Needs first: <a href="#lesson-training-pipeline">Reproducible training pipelines</a>, <a href="#lesson-evaluation">Error analysis and calibration</a></span>
+</li>
+<li class="lesson" id="lesson-deployment" data-id="deployment" data-prereqs="evaluation,software-practice,system-design" data-file="torchlab-deployment.ipynb">
+  <a href="torchlab-deployment.ipynb"><strong>Versioned inference and reversible deployment</strong></a>
+  <span class="meta">Core · 50 min · torchlab-deployment.ipynb</span><br>
+  Objective: Implement a validated versioned inference boundary with training-consistent preprocessing and rehearse an offline canary rollback.<br>
+  <span class="meta">Needs first: <a href="#lesson-evaluation">Error analysis and calibration</a>, <a href="#lesson-software-practice">Reproducible software practice</a>, <a href="#lesson-system-design">Observable ML services and canary rollout</a></span>
+</li>
+</ol>
+</body>
+</html>
